@@ -1,0 +1,20 @@
+FreeMonoTengwar-embedding.ttf (Version 2013-07-21)
+Source: Free Tengwar Font Project (http://freetengwar.sourceforge.net/)
+
+Copyright:
+Copyleft 2002, 2003, 2005, 2008, 2009 Free Software Foundation;
+2009 - 2013 j. 'mach' wust;
+2010 - 2013 Johan Winge.
+
+License (GNU General Public License v3 with Font Embedding Exception):
+The use of this font is granted subject to GNU General Public License
+(https://www.gnu.org/licenses/gpl-3.0.html).
+
+As a special exception, if you create a document which uses this font, and
+embed this font or unaltered portions of this font into the document, this
+font does not by itself cause the resulting document to be covered by the
+GNU General Public License. This exception does not however invalidate any
+other reasons why the document might be covered by the GNU General Public
+License. If you modify this font, you may extend this exception to your
+version of the font, but you are not obligated to do so. If you do not wish
+to do so, delete this exception statement from your version.

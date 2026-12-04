@@ -1,0 +1,46 @@
+# Quenya Translator
+
+Translate between English and Quenya, inspect how a word was inflected, and write Quenya in the classical Tengwar script. The macOS app and command-line tool run offline and share the same translation engine. Each translation includes the candidate readings, their grammatical analysis and links to the Eldamo sources.
+
+## Downloads
+
+| Download for v0.8.2 | Requirements |
+| --- | --- |
+| [macOS app (.dmg)](https://github.com/Yao-QiZhang/quenya-translator/releases/download/v0.8.2/QuenyaTranslator-macOS-0.8.2-universal.dmg) · [App as a ZIP](https://github.com/Yao-QiZhang/quenya-translator/releases/download/v0.8.2/QuenyaTranslator-macOS-0.8.2-universal.zip) | macOS 12 or later, Intel or Apple Silicon, with Python 3.10 or later installed |
+| [Portable CLI (.zip)](https://github.com/Yao-QiZhang/quenya-translator/releases/download/v0.8.2/quenya-translator-cli-0.8.2-universal.zip) | macOS, Linux or Windows with Python 3.10 or later |
+| [Python wheel (.whl)](https://github.com/Yao-QiZhang/quenya-translator/releases/download/v0.8.2/quenya_translator-0.8.2-py3-none-any.whl) | A Python 3.10+ environment with pip |
+
+The downloads include the dictionary and a prebuilt SQLite index, so you can translate immediately after installation without fetching language data. [Release notes and SHA-256 checksums](https://github.com/Yao-QiZhang/quenya-translator/releases/tag/v0.8.2)
+
+## Desktop app
+
+Open the disk image, drag **Quenya Translator** into **Applications**, and launch it. If you use the ZIP, extract it and move the app into **Applications**. This build carries an ad-hoc signature. If macOS asks for approval, follow [Apple’s instructions for opening an app from an unidentified developer](https://support.apple.com/en-us/102445).
+
+In **Translate**, pick a direction and try `The king speaks.` The Quenya reading is **i aran quetë**. With `I love you`, the app asks who “you” refers to. Choose **Singular familiar** to see **melin tye** among the readings. Open a candidate to inspect the words and grammar, or use **Export feedback JSON** to save the result for review.
+
+In **Tengwar Studio**, enter a Quenya word such as **Namárië** to see its spelling in Tengwar. You can export a self-contained HTML page with the font embedded. PDF export also requires a local TeX installation with `pdflatex`, `tengwarscript` and its Parmaite font.
+
+## Command line
+
+Extract the portable CLI ZIP and open a terminal in the extracted folder. On macOS or Linux, try the following commands.
+
+```sh
+./quenya-translator translate --from english --to quenya "The king speaks."
+./quenya-translator translate --from quenya --to english "i aran quetë"
+./quenya-translator render-tengwar --format html --output namarie.html "Namárië"
+```
+
+On Windows, run `quenya-translator.cmd` in Command Prompt or `.\quenya-translator.ps1` in PowerShell with the same arguments. You can also run `python quenya-translator.pyz --help` from the extracted folder. The `gui` command opens the desktop interface in your browser on a local address.
+
+If you prefer an installed command, download the wheel, then run this inside your Python environment.
+
+```sh
+python -m pip install --no-index --no-deps ./quenya_translator-0.8.2-py3-none-any.whl
+quenya-translator --help
+```
+
+## Reading a translation
+
+The translator covers vocabulary and grammatical constructions supported by its sources. An ambiguous pronoun can prompt a question, and an unsupported form can produce a coverage gap. The result distinguishes Tolkien’s recorded forms from historical variants and modern proposals. Tengwar transliteration changes the script of a Quenya text while preserving its words.
+
+The lexical data and course examples come from Paul Strack’s Eldamo v0.8.13 and *Eldamo Introductory Quenya*. Tengwar display uses the Free Tengwar Font Project’s FreeMonoTengwar. [Eldamo](https://eldamo.org/) · [Introductory Quenya](https://eldamo.org/intro-quenya/) · [Third-party notices and font source](https://github.com/Yao-QiZhang/quenya-translator/blob/main/THIRD-PARTY-NOTICES.md)
