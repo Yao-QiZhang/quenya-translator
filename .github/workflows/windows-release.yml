@@ -25,7 +25,7 @@ jobs:
           - launcher: pwsh
             show_version: pwsh.exe -NoProfile -Command '$PSVersionTable.PSVersion.ToString()'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - uses: actions/setup-python@v6
