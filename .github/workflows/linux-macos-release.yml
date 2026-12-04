@@ -1,0 +1,89 @@
+name: Linux CLI and Apple Silicon app acceptance (v0.8.2)
+
+'on': workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  translate:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux CLI
+            runner: ubuntu-24.04
+            python_arch: x64
+            asset: quenya-translator-cli-0.8.2-universal.zip
+            sha256: 9d2dbf0c4ce90ac64bf219f3b15b5fc1ef8a57794cb9be8406964b86e67834e8
+          - name: Apple Silicon macOS app
+            runner: macos-15
+            python_arch: arm64
+            asset: QuenyaTranslator-macOS-0.8.2-universal.dmg
+            sha256: f87a5a7cb6c795f15cf95e3316c7606d49daf19871fb08abaca80de9ee044414
+    defaults:
+      run:
+        shell: bash
+    env:
+      ASSET: ${{ matrix.asset }}
+      EXPECTED_SHA256: ${{ matrix.sha256 }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.10'
+          architecture: ${{ matrix.python_arch }}
+
+      - name: Download and verify the published asset
+        run: |
+          cd "$RUNNER_TEMP"
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/v0.8.2/$ASSET"
+          curl --fail --silent --show-error --location --retry 3 --output "$ASSET" "$url"
+          printf '%s  %s\n' "$EXPECTED_SHA256" "$ASSET" | shasum -a 256 -c -
+          printf '%s  SHA-256 %s\n' "$url" "$EXPECTED_SHA256"
+
+      - name: Translate using the published POSIX launcher
+        if: runner.os == 'Linux'
+        run: |
+          . /etc/os-release
+          echo "$PRETTY_NAME ($(uname -m))"
+          python -X utf8 -B .github/verify_cli_release.py "$RUNNER_TEMP/$ASSET" --shell posix
+
+      - name: Run both directions in the native app window
+        if: runner.os == 'macOS'
+        run: |
+          test "$(uname -m)" = arm64
+          sw_vers
+          sysctl -n machdep.cpu.brand_string
+          python -c 'import platform, sys; print("App interpreter:", platform.python_version(), platform.machine()); assert sys.version_info[:2] == (3, 10) and platform.machine() == "arm64"'
+
+          mount="$RUNNER_TEMP/quenya-dmg"
+          app="$RUNNER_TEMP/Quenya Translator.app"
+          mkdir "$mount"
+          hdiutil verify "$RUNNER_TEMP/$ASSET"
+          (
+            hdiutil attach -readonly -nobrowse -mountpoint "$mount" "$RUNNER_TEMP/$ASSET"
+            trap 'hdiutil detach "$mount"' EXIT
+            ditto "$mount/Quenya Translator.app" "$app"
+          )
+          codesign --verify --deep --strict --verbose=2 "$app"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")" = "0.8.2"
+          export QUENYA_PYTHON="$(python -c 'import sys; print(sys.executable)')"
+          export QUENYA_TRANSLATOR_CACHE_DIR="$RUNNER_TEMP/quenya-cache"
+          "$app/Contents/MacOS/QuenyaTranslator" > "$RUNNER_TEMP/quenya-app.log" 2>&1 &
+          app_pid=$!
+          cleanup() {
+            pkill -TERM -P "$app_pid" || true
+            kill "$app_pid" 2>/dev/null || true
+            wait "$app_pid" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+          if ! osascript .github/verify_macos_app.applescript "$app_pid"; then
+            cat "$RUNNER_TEMP/quenya-app.log"
+            exit 1
+          fi

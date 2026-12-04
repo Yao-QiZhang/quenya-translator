@@ -2,11 +2,11 @@ Instructions for AI coding agents working in this directory.
 
 ## Purpose
 
-This directory contains the checks for the published Quenya Translator CLI.
+This directory contains the checks for the published Quenya Translator CLI and macOS app.
 
 ## Structure
 
-The acceptance cases live in `verify_cli_release.py`. The Windows runner configuration lives in `workflows/`.
+The CLI cases live in `verify_cli_release.py`. The Apple Silicon window checks live in `verify_macos_app.applescript`. Runner configurations live in `workflows/`.
 
 ## Sources of Truth
 
@@ -23,6 +23,7 @@ On Windows, run `py -3.10 .github/verify_cli_release.py quenya-translator-cli-0.
 ## Verification
 
 Check forward and reverse translation, clarification, vocabulary gaps and automatic Python discovery using the unpacked launchers.
+For the macOS app, check the launched process architecture and read both translations from the window.
 
 ## Completion Criteria
 
