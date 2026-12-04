@@ -1,0 +1,51 @@
+name: Windows CLI acceptance (v0.8.2)
+
+'on': workflow_dispatch
+
+permissions:
+  contents: read
+
+env:
+  ARCHIVE: quenya-translator-cli-0.8.2-universal.zip
+  EXPECTED_SHA256: 9d2dbf0c4ce90ac64bf219f3b15b5fc1ef8a57794cb9be8406964b86e67834e8
+
+jobs:
+  translate:
+    name: Python 3.10 / ${{ matrix.launcher }}
+    runs-on: windows-2025
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - launcher: cmd
+            show_version: ver
+          - launcher: powershell
+            show_version: $PSVersionTable.PSVersion.ToString()
+          - launcher: pwsh
+            show_version: $PSVersionTable.PSVersion.ToString()
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.10'
+          architecture: x64
+
+      - name: Download the published ZIP and check its SHA-256
+        shell: pwsh
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP $env:ARCHIVE
+          $url = "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/releases/download/v0.8.2/$env:ARCHIVE"
+          curl.exe --fail --silent --show-error --location --retry 3 --output $zip $url
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $digest = (Get-FileHash -Algorithm SHA256 -LiteralPath $zip).Hash
+          if ($digest -ne $env:EXPECTED_SHA256) { throw "Unexpected SHA-256 for $zip ($digest)" }
+          Write-Host "$url SHA-256 $digest"
+
+      - name: Run the packaged launcher in ${{ matrix.launcher }}
+        shell: ${{ matrix.launcher }}
+        run: |
+          ${{ matrix.show_version }}
+          python -X utf8 -B .github/verify_cli_release.py "${{ runner.temp }}/${{ env.ARCHIVE }}" --shell ${{ matrix.launcher }}
