@@ -20,7 +20,7 @@ Keep workflow permissions read-only and check each downloaded release asset agai
 ## Commands
 
 Run `gh workflow run windows-release.yml --ref main` to start the jobs.
-Run `gh workflow run linux-macos-release.yml --ref main` for the Linux and Apple Silicon jobs.
+Run `gh workflow run linux-macos-release.yml --ref main` for the Linux and Apple Silicon jobs. The `macos_image` input selects macOS 26 or 15.
 
 ## Verification
 

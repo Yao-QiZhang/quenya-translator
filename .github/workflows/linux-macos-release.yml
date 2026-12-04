@@ -1,6 +1,16 @@
 name: Linux CLI and Apple Silicon app acceptance (v0.8.2)
 
-'on': workflow_dispatch
+'on':
+  workflow_dispatch:
+    inputs:
+      macos_image:
+        description: Apple Silicon runner image
+        type: choice
+        required: true
+        default: macos-26
+        options:
+          - macos-26
+          - macos-15
 
 permissions:
   contents: read
@@ -20,7 +30,7 @@ jobs:
             asset: quenya-translator-cli-0.8.2-universal.zip
             sha256: 9d2dbf0c4ce90ac64bf219f3b15b5fc1ef8a57794cb9be8406964b86e67834e8
           - name: Apple Silicon macOS app
-            runner: macos-15
+            runner: ${{ inputs.macos_image }}
             python_arch: arm64
             asset: QuenyaTranslator-macOS-0.8.2-universal.dmg
             sha256: f87a5a7cb6c795f15cf95e3316c7606d49daf19871fb08abaca80de9ee044414
