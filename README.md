@@ -4,13 +4,13 @@ Translate between English and Quenya, inspect how a word was inflected, and writ
 
 ## Downloads
 
-| Download for v0.8.3 | Requirements |
+| Download for v0.8.4 | Requirements |
 | --- | --- |
-| [macOS app (.dmg)](https://github.com/Yao-QiZhang/quenya-translator/releases/download/v0.8.3/QuenyaTranslator-macOS-0.8.3-universal.dmg) · [App as a ZIP](https://github.com/Yao-QiZhang/quenya-translator/releases/download/v0.8.3/QuenyaTranslator-macOS-0.8.3-universal.zip) | macOS 12 or later, Intel or Apple Silicon, with Python 3.10 or later installed |
-| [Portable CLI (.zip)](https://github.com/Yao-QiZhang/quenya-translator/releases/download/v0.8.3/quenya-translator-cli-0.8.3-universal.zip) | macOS, Linux or Windows with Python 3.10 or later |
-| [Python wheel (.whl)](https://github.com/Yao-QiZhang/quenya-translator/releases/download/v0.8.3/quenya_translator-0.8.3-py3-none-any.whl) | A Python 3.10+ environment with pip |
+| [macOS app (.dmg)](https://github.com/Yao-QiZhang/quenya-translator/releases/download/v0.8.4/QuenyaTranslator-macOS-0.8.4-universal.dmg) · [App as a ZIP](https://github.com/Yao-QiZhang/quenya-translator/releases/download/v0.8.4/QuenyaTranslator-macOS-0.8.4-universal.zip) | macOS 12 or later, Intel or Apple Silicon, with Python 3.10 or later installed |
+| [Portable CLI (.zip)](https://github.com/Yao-QiZhang/quenya-translator/releases/download/v0.8.4/quenya-translator-cli-0.8.4-universal.zip) | macOS, Linux or Windows with Python 3.10 or later |
+| [Python wheel (.whl)](https://github.com/Yao-QiZhang/quenya-translator/releases/download/v0.8.4/quenya_translator-0.8.4-py3-none-any.whl) | A Python 3.10+ environment with pip |
 
-The downloads include the dictionary and a prebuilt SQLite index, so you can translate immediately after installation without fetching language data. [Release notes and SHA-256 checksums](https://github.com/Yao-QiZhang/quenya-translator/releases/tag/v0.8.3)
+The downloads include the dictionary and a prebuilt SQLite index, so you can translate immediately after installation without fetching language data. [Release notes and SHA-256 checksums](https://github.com/Yao-QiZhang/quenya-translator/releases/tag/v0.8.4)
 
 ## Choosing a reading
 
@@ -21,6 +21,10 @@ Try `The king sees us.` In the app, choose **Dual inclusive** when “us” mean
 ```
 
 For the reverse direction, try **Nyarin lairë.** The verb helps rank “I recite a poem.” first. You can inspect the historical reading and the alternative meaning “summer” in the analysis.
+
+In **The elves sing and dance in the forest**, both verbs share the same subject. Try **Maybe a mighty warrior will come** for uncertainty (*cé*) and **May the king come!** for a wish (*nai*).
+
+Some choices still need context. For example, **lócë** can have both a snake reading and a historical dragon reading. Long narratives, incomplete clauses and hypothetical comparisons can exceed the grammar. If the translator cannot attach all the clauses, try shorter sentences with explicit subjects.
 
 ## Desktop app
 
@@ -45,7 +49,7 @@ On Windows, run `quenya-translator.cmd` in Command Prompt or `.\quenya-translato
 If you prefer an installed command, download the wheel, then run this inside your Python environment.
 
 ```sh
-python -m pip install --no-index --no-deps ./quenya_translator-0.8.3-py3-none-any.whl
+python -m pip install --no-index --no-deps ./quenya_translator-0.8.4-py3-none-any.whl
 quenya-translator --help
 ```
 

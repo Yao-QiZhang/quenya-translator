@@ -18,7 +18,7 @@ Keep the verifier runnable under Python 3.10 with its standard library.
 
 ## Commands
 
-On Windows, run `py -3.10 .github/verify_cli_release.py quenya-translator-cli-0.8.3-universal.zip --shell cmd --shell powershell --shell pwsh` from the repository root.
+On Windows, run `py -3.10 .github/verify_cli_release.py quenya-translator-cli-0.8.4-universal.zip --shell cmd --shell powershell --shell pwsh` from the repository root.
 
 ## Verification
 

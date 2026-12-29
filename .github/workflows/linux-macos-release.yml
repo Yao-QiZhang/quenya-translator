@@ -1,4 +1,4 @@
-name: Linux CLI and Apple Silicon app acceptance (v0.8.3)
+name: Linux CLI and Apple Silicon app acceptance (v0.8.4)
 
 'on':
   workflow_dispatch:
@@ -27,13 +27,13 @@ jobs:
           - name: Linux CLI
             runner: ubuntu-24.04
             python_arch: x64
-            asset: quenya-translator-cli-0.8.3-universal.zip
-            sha256: 75eba0157116fc2fa5c4b0bdd147a324343eb3db592d9e7021ee44b4363ad498
+            asset: quenya-translator-cli-0.8.4-universal.zip
+            sha256: 84c99c11516b586a2f27ccfe97f3171b4ab4ecd290d062340ee9698ac27d91ab
           - name: Apple Silicon macOS app
             runner: ${{ inputs.macos_image }}
             python_arch: arm64
-            asset: QuenyaTranslator-macOS-0.8.3-universal.dmg
-            sha256: 22e7578535c6a6a92194352e5d782dfe9a8b0ae747a2219f18ae58505f75a806
+            asset: QuenyaTranslator-macOS-0.8.4-universal.dmg
+            sha256: 5c1c67d8b4672f6b0ac62ae426b00b964f3fe2dbf134a85d081855deee026ac6
     defaults:
       run:
         shell: bash
@@ -52,7 +52,7 @@ jobs:
       - name: Download and verify the published asset
         run: |
           cd "$RUNNER_TEMP"
-          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/v0.8.3/$ASSET"
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/v0.8.4/$ASSET"
           curl --fail --silent --show-error --location --retry 3 --output "$ASSET" "$url"
           printf '%s  %s\n' "$EXPECTED_SHA256" "$ASSET" | shasum -a 256 -c -
           printf '%s  SHA-256 %s\n' "$url" "$EXPECTED_SHA256"
@@ -82,7 +82,7 @@ jobs:
             ditto "$mount/Quenya Translator.app" "$app"
           )
           codesign --verify --deep --strict --verbose=2 "$app"
-          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")" = "0.8.3"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")" = "0.8.4"
           export QUENYA_PYTHON="$(python -c 'import sys; print(sys.executable)')"
           export QUENYA_TRANSLATOR_CACHE_DIR="$RUNNER_TEMP/quenya-cache"
           "$app/Contents/MacOS/QuenyaTranslator" > "$RUNNER_TEMP/quenya-app.log" 2>&1 &

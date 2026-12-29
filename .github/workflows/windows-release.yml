@@ -1,4 +1,4 @@
-name: Windows CLI acceptance (v0.8.3)
+name: Windows CLI acceptance (v0.8.4)
 
 'on': workflow_dispatch
 
@@ -6,8 +6,8 @@ permissions:
   contents: read
 
 env:
-  ARCHIVE: quenya-translator-cli-0.8.3-universal.zip
-  EXPECTED_SHA256: 75eba0157116fc2fa5c4b0bdd147a324343eb3db592d9e7021ee44b4363ad498
+  ARCHIVE: quenya-translator-cli-0.8.4-universal.zip
+  EXPECTED_SHA256: 84c99c11516b586a2f27ccfe97f3171b4ab4ecd290d062340ee9698ac27d91ab
 
 jobs:
   translate:
@@ -37,7 +37,7 @@ jobs:
         shell: pwsh
         run: |
           $zip = Join-Path $env:RUNNER_TEMP $env:ARCHIVE
-          $url = "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/releases/download/v0.8.3/$env:ARCHIVE"
+          $url = "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/releases/download/v0.8.4/$env:ARCHIVE"
           curl.exe --fail --silent --show-error --location --retry 3 --output $zip $url
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $digest = (Get-FileHash -Algorithm SHA256 -LiteralPath $zip).Hash
